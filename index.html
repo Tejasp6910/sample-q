@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html ng-app="quizApp">
+
+<head>
+    <title>Smart Quiz App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body ng-controller="quizController">
+
+<div class="container">
+
+    <h1>🚀 Smart Quiz App</h1>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar">
+        <div class="progress"
+             ng-style="{'width': questions.length ? ((currentQuestion + 1) / questions.length) * 100 + '%' : '0%'}">
+        </div>
+    </div>
+
+    <!-- Timer -->
+    <h3>⏱ Time Left: {{timeLeft}} sec</h3>
+
+    <!-- Quiz -->
+    <div ng-if="!quizEnd">
+
+        <h2>Q{{currentQuestion + 1}}. {{questions[currentQuestion].question}}</h2>
+
+        <div class="option"
+             ng-repeat="option in questions[currentQuestion].options">
+
+            <label>
+                <input type="radio"
+                       name="q{{currentQuestion}}"
+                       ng-model="userAnswers[currentQuestion]"
+                       ng-value="option">
+                {{option}}
+            </label>
+
+        </div>
+
+        <button ng-click="prevQuestion()" ng-disabled="currentQuestion==0">⬅ Previous</button>
+
+        <button ng-click="nextQuestion()"
+                ng-disabled="!userAnswers[currentQuestion]">
+            {{currentQuestion == questions.length-1 ? 'Finish' : 'Next ➡'}}
+        </button>
+
+    </div>
+
+    <!-- Result -->
+    <div ng-if="quizEnd">
+
+        <h2>🎯 Score: {{score}} / {{questions.length}}</h2>
+        <h3>Percentage: {{ (score / questions.length) * 100 | number:0 }}%</h3>
+
+        <h3>📋 Review:</h3>
+        <div ng-repeat="q in questions track by $index">
+          <p>
+    {{q.question}} <br>
+     Your Answer: 
+    <span class="wrong">
+        {{userAnswers[$index] || 'Not Answered'}}<br>
+    ✔ Correct: <span class="correct">{{q.answer}}</span><br>
+     
+   
+    </span>
+</p>
+        </div>
+
+        <button ng-click="restartQuiz()">🔄 Restart</button>
+
+    </div>
+
+</div>
+
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
